@@ -1,21 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>API Nasa</title>
-</head>
-<body>
-    <h1>🚀 NASA APOD - Imagen del día</h1>
-    <p>Selecciona una fecha para ver la imagen o video de ese día.</p>
-
-    <input type="date" id="fecha">
-    <button onclick="buscarAPOD()">Buscar</button>
-
-    <h2 id="apod-title"></h2>
-    <div id="apod-media"></div>
-    <p id="apod-desc"></p>
-
-    <script src="script.js"></script>
-</body>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Explorador APOD - NASA</title>
+  </head>
+  <body>
+    <div class="container">
+      <header id="encabezado">
+        <h1 id="titulo_app">Explorador APOD - NASA</h1>
+        <p id="subtitulo_app">
+          Explora imágenes históricas y guarda tus favoritas
+        </p>
+      </header>
+ 
+      <main id="principal">
+        <!-- Controles: selector de fecha y botón para el día actual -->
+        <section id="controles">
+          <label for="input-fecha">Buscar por fecha:</label>
+          <input type="date" id="input-fecha" name="fecha" />
+          <button id="btn-buscar" type="button">Buscar</button>
+ 
+          <!-- Mensajes de validación/ayuda -->
+          <div id="mensaje-validacion"></div>
+        </section>
+ 
+        <!-- Área principal donde se muestra la APOD cargada -->
+        <section id="visor-apod">
+          <article id="tarjeta-apod" class="tarjeta">
+            <header class="tarjeta-cabecera">
+              <h2 id="titulo-apod">—</h2>
+            </header>
+ 
+            <!-- Contenedor para imagen o video -->
+            <div id="contenedor-media"></div>
+ 
+            <div id="informacion-apod">
+              <p id="descripcion-apod">—</p>
+            </div>
+ 
+            <!-- Controles asociados a la APOD actualmente mostrada -->
+            <div id="controles-apod">
+              <button
+                id="btn-guardar-favorito"
+                type="button"
+              >
+                Guardar en favoritos
+              </button>
+              <button id="btn-quitar-favorito" type="button" hidden>
+                Quitar de favoritos
+              </button>
+              <button id="btn-descargar" type="button" hidden>Descargar</button>
+            </div>
+ 
+            <!-- Indicador de carga / errores específicos del visor -->
+            <div id="estado-apod"></div>
+          </article>
+        </section>
+ 
+        <!-- Sección de favoritos -->
+        <aside id="seccion-favoritos">
+          <h3 id="titulo-favoritos">Favoritos</h3>
+ 
+          <!-- Contenedor para lista de favoritos -->
+          <ul id="lista-favoritos"></ul>
+ 
+          <!-- Botones de gestión -->
+          <div id="controles-favoritos">
+            <button id="btn-borrar-todos" type="button">
+              Borrar todos los favoritos
+            </button>
+          </div>
+ 
+          <!-- Mensaje cuando no hay favoritos -->
+          <div id="mensaje-sin-favoritos">No hay favoritos guardados.</div>
+        </aside>
+      </main>
+ 
+      <!-- Plantilla para ítems de favoritos -->
+      <div id="plantilla-favorito">
+        <li class="favorito-item">
+          <button type="button" class="abrir-favorito"></button>
+          <button type="button" class="eliminar-favorito">Eliminar</button>
+        </li>
+      </div>
+    </div>
+    <script src="script.js" defer></script>
+  </body>
 </html>
